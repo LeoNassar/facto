@@ -15,7 +15,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def app_version():
     import re
-    return re.search(r"^VERSION = '([\d.]+)'",(ROOT/'desktop.py').read_text(encoding='utf-8'),re.M).group(1)
+    return re.search(r"^VERSION = '([\d.]+)'",(ROOT/'facto'/'desktop.py').read_text(encoding='utf-8'),re.M).group(1)
 
 
 def digest(path):

@@ -13,7 +13,8 @@ import uuid
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+SRC = ROOT / 'facto'
+sys.path.insert(0, str(SRC))
 from core import Store, now
 from library import Library
 
@@ -70,13 +71,13 @@ def main():
     STAGE.mkdir(parents=True)
     OUTPUT.mkdir(parents=True, exist_ok=True)
     for name in ('app.py', 'core.py', 'numbering.py', 'ledger.py', 'library.py', 'trash.py', 'explorer.py', 'workspace.py', 'pdf_export.py', 'chantier_pdf.py', 'requirements.txt', 'requirements-dev.txt', 'test_app.py', 'test_ledger.py', 'test_library.py', 'test_workflow.py', 'test_explorer.py', 'test_date_numbering.py', 'test_manual_numbering.py'):
-        copy(ROOT / name, name)
+        copy(SRC / name if (SRC / name).exists() else ROOT / 'tests' / name, name)
     for name in ('index.html', 'workspace-welcome.html', 'workspace-welcome.js', 'desktop.js', 'app.js', 'ledger.js', 'ledger.css', 'library.js', 'library.css', 'trash.js', 'explorer.js', 'explorer.css', 'glass.css', 'motion.js', 'style.css', 'interface.css'):
-        copy(ROOT / 'static' / name, 'static/' + name)
+        copy(SRC / 'static' / name, 'static/' + name)
     for name in ('demarrer.py', 'LANCER.cmd', 'LANCER.command', 'LISEZ-MOI.txt', 'NOTICE-COMPOSANTS.txt'):
         copy(ROOT / 'distribution' / name, name)
     copy(ROOT / 'distribution' / 'LANCER.command', 'LANCER.sh')
-    readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+    readme = (ROOT / 'docs' / 'GUIDE.md').read_text(encoding='utf-8')
     readme = readme.replace('Le lanceur utilise le Python fourni avec Codex sur ce PC. Avec un autre Python : installer `reportlab` et `Pillow`, puis lancer `python app.py --open-browser`.',
         'Dans cette archive, le lanceur Windows utilise le Python inclus dans `runtime` ; Codex n’est pas nécessaire. Pour les sources sur Mac ou Linux : lancer `python3 demarrer.py` avec Python 3.10 ou plus récent. Les dépendances sont préparées dans `.venv` au premier lancement.')
     readme = readme.replace('Les exemples et rendus de contrôle se trouvent dans `.qa/`, sans modifier les données réelles de `.data/`.',
@@ -85,7 +86,7 @@ def main():
         'La présentation affiche les descriptions et un montant global ; les quantités et les prix individuels ne sont pas affichés.')
     write('README.md', readme)
     write('.gitignore', '.data/\n.venv/\nruntime/\n__pycache__/\n.test-temp/\n')
-    store = Store(ROOT / '.data')
+    store = Store(SRC / '.data')
     Library(store)
     snapshot = store.backup()
     (STAGE / '.data').mkdir()
@@ -97,16 +98,16 @@ def main():
                   for name in ('documents', 'clients', 'projects', 'payments', 'ledger_history', 'archive_files')}
     with sqlite3.connect(STAGE / '.data' / 'facto.sqlite3') as database:
         for relative, digest, metadata in database.execute('SELECT path,sha256,data FROM archive_files'):
-            original = (ROOT / '.data' / relative).resolve()
-            if not original.is_relative_to((ROOT / '.data' / 'pieces').resolve()):
+            original = (SRC / '.data' / relative).resolve()
+            if not original.is_relative_to((SRC / '.data' / 'pieces').resolve()):
                 raise ValueError('Original hors du dossier des pièces.')
             if hashlib.sha256(original.read_bytes()).hexdigest() != digest:
                 raise ValueError('Original différent de son empreinte : ' + relative)
             copy(original, '.data/' + relative)
             data = json.loads(metadata)
             if data.get('preview_path'):
-                preview = (ROOT / '.data' / data['preview_path']).resolve()
-                if not preview.is_relative_to((ROOT / '.data' / 'pieces').resolve()) or hashlib.sha256(preview.read_bytes()).hexdigest() != data['preview_sha256']:
+                preview = (SRC / '.data' / data['preview_path']).resolve()
+                if not preview.is_relative_to((SRC / '.data' / 'pieces').resolve()) or hashlib.sha256(preview.read_bytes()).hexdigest() != data['preview_sha256']:
                     raise ValueError('Aperçu invalide dans le transfert.')
                 copy(preview, '.data/' + data['preview_path'])
     runtime = STAGE / 'runtime'

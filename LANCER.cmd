@@ -1,42 +1,17 @@
 @echo off
+rem Lance Facto sous Windows.
+rem 1. Version compilee (output\windows\Facto\Facto.exe) si elle existe.
+rem 2. Sinon, application de bureau depuis l'environnement .desktop-venv.
+rem 3. Sinon, mode navigateur avec le Python installe sur le PC.
 setlocal
 cd /d "%~dp0"
-if exist "%~dp0output\windows\Facto-1.4.0\Facto.exe" (
-    start "" "%~dp0output\windows\Facto-1.4.0\Facto.exe"
-    exit /b 0
-)
-if exist "%~dp0output\windows\Facto-1.3.5\Facto.exe" (
-    start "" "%~dp0output\windows\Facto-1.3.5\Facto.exe"
-    exit /b 0
-)
-if exist "%~dp0output\windows\Facto-1.3.4\Facto.exe" (
-    start "" "%~dp0output\windows\Facto-1.3.4\Facto.exe"
-    exit /b 0
-)
-if exist "%~dp0output\windows\Facto-1.3.3\Facto.exe" (
-    start "" "%~dp0output\windows\Facto-1.3.3\Facto.exe"
-    exit /b 0
-)
-if exist "%~dp0output\windows\Facto-1.3.2\Facto.exe" (
-    start "" "%~dp0output\windows\Facto-1.3.2\Facto.exe"
-    exit /b 0
-)
-if exist "%~dp0output\windows\Facto-1.3.1\Facto.exe" (
-    start "" "%~dp0output\windows\Facto-1.3.1\Facto.exe"
-    exit /b 0
-)
 if exist "%~dp0output\windows\Facto\Facto.exe" (
     start "" "%~dp0output\windows\Facto\Facto.exe"
     exit /b 0
 )
 if exist "%~dp0.desktop-venv\Scripts\pythonw.exe" (
-    start "" "%~dp0.desktop-venv\Scripts\pythonw.exe" "%~dp0desktop.py"
+    start "" "%~dp0.desktop-venv\Scripts\pythonw.exe" "%~dp0facto\desktop.py"
     exit /b 0
 )
-set "FACTO_PYTHON=%USERPROFILE%\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"
-if exist "%FACTO_PYTHON%" (
-    "%FACTO_PYTHON%" "%~dp0app.py" --open-browser
-) else (
-    py -3 "%~dp0app.py" --open-browser
-)
+py -3 "%~dp0facto\app.py" --open-browser
 if errorlevel 1 pause
