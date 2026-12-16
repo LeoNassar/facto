@@ -1,0 +1,51 @@
+FACTO - PROJET À TRANSFÉRER
+
+WINDOWS 64 BITS
+1. Copiez l’archive sur l’autre ordinateur.
+2. Faites « Extraire tout ». Ne lancez pas le projet directement dans le ZIP.
+3. Ouvrez le dossier Facto, puis double-cliquez sur LANCER.cmd.
+4. Le navigateur s’ouvre sur http://127.0.0.1:47833/.
+
+L’archive Windows autonome contient Python et les bibliothèques nécessaires.
+Elle fonctionne sans Codex, sans installation et sans téléchargement supplémentaire.
+Gardez le dossier entier, notamment runtime, static et .data.
+La fenêtre du lanceur doit rester ouverte pendant l’utilisation.
+« Arrêter Facto » permet de terminer le serveur.
+
+MAC ET LINUX - SOURCES DU PROJET
+Python 3.10 ou plus récent doit être installé.
+Dans le dossier Facto : python3 demarrer.py
+Au premier lancement, les dépendances sont installées dans .venv : Internet est
+nécessaire pour cette préparation. Les lancements suivants fonctionnent hors ligne.
+LANCER.command (Mac) et LANCER.sh (Linux) lancent la même commande.
+Sur Linux, le module Python venv doit également être disponible.
+Le dossier runtime de l’archive autonome est réservé à Windows x64.
+
+CE QUI EST INCLUS
+- L’application complète et modifiable : Python, HTML, CSS et JavaScript.
+- Vos coordonnées, clients, contacts, chantiers, documents et règlements enregistrés.
+- Les PDF déjà émis, conservés dans la base SQLite.
+- Les corrections récentes de la saisie du descriptif et du prix global.
+
+VOS DONNÉES
+Elles sont dans .data/facto.sqlite3. C’est une copie cohérente prise au moment de
+la préparation de l’archive ; les modifications ultérieures ne sont pas synchronisées.
+Ne remplacez pas une base existante sur l’autre appareil sans en garder une copie.
+Pour continuer la facturation, utilisez un seul appareil à la fois : deux copies
+indépendantes pourraient attribuer les mêmes numéros à des factures différentes.
+« Sauvegarder mes données » permet de conserver une nouvelle sauvegarde.
+
+LE PROJET CONTIENT VOS DONNÉES PROFESSIONNELLES
+Réservez cette archive à votre transfert personnel. Pour publier ou partager le
+code seul, utilisez la version source et retirez le fichier .data/facto.sqlite3.
+
+TÉLÉPHONE ET TABLETTE
+Ce projet est une application locale pour ordinateur. L’archive ne s’installe pas
+directement comme application Android ou iPhone et ne publie pas un site Internet.
+
+CONTRÔLE
+Windows : runtime\python.exe demarrer.py --check
+Mac/Linux : python3 demarrer.py --check
+
+Les informations techniques, le périmètre fonctionnel et les limites de facturation
+électronique sont détaillés dans README.md.

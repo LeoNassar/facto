@@ -1,0 +1,18 @@
+FACTO - COMPOSANTS INCLUS DANS LA VERSION WINDOWS AUTONOME
+
+Le code source de Facto est inclus à la racine du dossier.
+
+L’environnement Windows x64 comprend une copie de Python et les bibliothèques
+ReportLab, Pillow, charset-normalizer et tzdata présentes dans l’environnement
+utilisé pour ce projet. Leurs versions sont détaillées dans manifeste.json.
+
+La licence de Python est conservée dans runtime/LICENSE.txt.
+Les métadonnées et notices des bibliothèques sont conservées dans les dossiers
+runtime/Lib/site-packages/*.dist-info, notamment leurs sous-dossiers licenses.
+Les ressources livrées avec les bibliothèques sont incluses avec leurs notices.
+
+Aucune police Arial provenant de Windows n’a été copiée dans l’archive.
+Facto utilise Arial si cette police existe sur l’ordinateur, ou Helvetica sinon.
+
+L’environnement Windows n’est pas utilisable sur Mac, Linux, Android ou iOS.
+Sur Mac et Linux, utilisez les sources avec Python et les dépendances prévues.

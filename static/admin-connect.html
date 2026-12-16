@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="facto-token" content="__SESSION_TOKEN__"><title>Facto · Admin</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/glass.css"><link rel="stylesheet" href="/remote.css"><script src="/admin-connect.js" defer></script></head>
+<body>
+ <main class="admin-connect">
+  <section class="admin-card">
+   <span class="eyebrow">FACTO ADMIN</span>
+   <h1 id="admin-title">Se connecter au PC principal</h1>
+   <p id="admin-intro">Sur le PC principal, ouvrez Facto, cliquez sur « Accès à distance », activez-le puis affichez un code. Les deux PC doivent être connectés à Tailscale.</p>
+   <p id="admin-message" class="admin-message" role="alert" hidden></p>
+   <div id="admin-known" class="actions" hidden>
+    <button type="button" class="button primary" id="admin-retry">Réessayer</button>
+    <button type="button" class="button" id="admin-forget">Oublier ce PC et refaire l’appairage</button>
+   </div>
+   <form id="admin-form" hidden>
+    <label>Nom ou adresse du PC principal<input id="admin-host" autocomplete="off" spellcheck="false" placeholder="ex. pc-bureau ou 100.101.102.103" required></label>
+    <label>Code affiché sur le PC principal<input id="admin-code" autocomplete="off" spellcheck="false" placeholder="ex. ABCD-EFGH" required></label>
+    <label>Nom de ce PC (visible sur le PC principal)<input id="admin-name" autocomplete="off" maxlength="40" value="PC admin" required></label>
+    <div class="actions"><button type="submit" class="button primary" id="admin-submit">Se connecter</button></div>
+   </form>
+  </section>
+ </main>
+</body></html>

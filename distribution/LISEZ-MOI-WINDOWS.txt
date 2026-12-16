@@ -1,0 +1,97 @@
+FACTO POUR WINDOWS — VERSION 1.4.0
+
+DÉMARRER
+Décompressez intégralement l’archive, puis double-cliquez sur Facto.exe.
+L’application ouvre sa propre fenêtre. Python et Codex ne sont pas nécessaires.
+Un second lancement ramène la fenêtre existante au premier plan.
+Cette version ne contient aucun document ni donnée d’entreprise préchargés.
+
+CHOISIR VOTRE DOSSIER
+Au premier lancement, cliquez sur « Choisir mon dossier ».
+Les fichiers et sous-dossiers de cet emplacement s’affichent directement.
+Les ajouts et changements réalisés dans Windows sont détectés automatiquement.
+« Changer de dossier » permet de sélectionner un autre emplacement.
+Annuler ce choix conserve le dossier actuel.
+Le dernier choix est mémorisé pour votre compte Windows, même après fermeture.
+Si ce dossier n’est plus disponible, Facto propose de le sélectionner à nouveau.
+
+VOS DONNÉES
+Vos fichiers restent dans le dossier choisi. Créer, renommer ou déplacer un
+élément dans l’explorateur Facto agit aussi sur les vrais fichiers et dossiers.
+Supprimer les place dans une corbeille locale, restaurable depuis Facto.
+Chaque dossier choisi dispose de son propre espace de facturation : les clients,
+factures, devis, paiements et réglages sont conservés dans un sous-dossier caché
+nommé .facto. Conservez ce sous-dossier avec vos documents.
+Changer de dossier ne supprime pas les informations de l’ancien dossier.
+
+ENREGISTRER ET FERMER
+Les brouillons s’enregistrent pendant la saisie.
+La fermeture attend l’enregistrement des modifications.
+À la validation, le PDF de la facture est enregistré automatiquement dans votre
+dossier de documents. Les factures déjà validées sans copie le sont à l’ouverture.
+Un fichier existant différent reste conservé ; un suffixe distingue la nouvelle copie.
+Les exports supplémentaires, les devis, CSV et sauvegardes utilisent Enregistrer sous.
+Par défaut, le dossier choisi est proposé. Vous pouvez ranger vos exports où
+vous le souhaitez, sauf dans le sous-dossier interne .facto.
+
+SCANNER UN DOCUMENT
+Dans Mes documents, cliquez sur « Scanner un document ».
+L’imprimante multifonction ou le scanner doit être allumé, branché au PC,
+et reconnu par Windows avec son pilote de numérisation WIA.
+Choisissez l’appareil, la vitre ou le chargeur, la qualité et la couleur.
+Chaque clic numérise une page. Ajoutez les feuilles suivantes au même document.
+Vous pouvez tourner, réordonner ou retirer les pages avant l’enregistrement.
+« Reprendre plus tard » conserve les pages, même après fermeture de Facto.
+Saisissez le numéro du document, puis cliquez sur « Enregistrer le PDF ».
+Au premier enregistrement, choisissez où créer les sous-dossiers des scans.
+Le choix est mémorisé ; « Changer l’emplacement » permet de le modifier.
+Exemple : 2598 crée client-exemple2598/client-exemple2598.pdf à cet emplacement.
+Les scans enregistrés en dehors du dossier suivi restent à leur emplacement
+et ne sont pas inclus dans l’explorateur ni dans sa sauvegarde.
+Le numéro est obligatoire. Un suffixe identique protège le dossier et le PDF
+si ce nom est déjà utilisé. Le sous-dossier apparaît dans Facto
+s’il se trouve dans le dossier suivi.
+Le chargeur est utilisé page par page ; le recto verso se fait en retournant
+les feuilles manuellement. Jusqu’à 100 pages peuvent composer un PDF.
+Les pages en attente restent dans .facto/scans, sans envoi sur Internet.
+
+SAUVEGARDER ET CHANGER DE PC
+« Sauvegarder mes données » crée un ZIP contenant les documents réels,
+la base de facturation et les fichiers restaurables de la corbeille.
+Conservez régulièrement cette archive sur un autre support.
+Pour changer de PC, fermez Facto et copiez votre dossier de documents EN ENTIER,
+y compris son sous-dossier caché .facto. Lancez ensuite Facto sur l’autre PC
+et sélectionnez cette copie. Le choix du dossier est propre à chaque PC.
+L’archive de l’application seule ne contient pas vos documents.
+
+SYSTÈME
+Windows 10 ou 11, 64 bits. Microsoft Edge WebView2 est requis.
+Sur un PC où il manque, installez le composant officiel Microsoft :
+https://developer.microsoft.com/microsoft-edge/webview2/
+
+Conservez Facto.exe avec son dossier _internal.
+« Facto pour Windows » donne accès au dossier choisi et à la sauvegarde.
+Les préférences et journaux sont dans %LOCALAPPDATA%\Facto.
+Les licences des composants sont dans le dossier Licences.
+
+NOM DES NOUVELLES FACTURES
+À la validation, saisissez le numéro à utiliser pour le nom du fichier.
+La ville est proposée à partir du chantier et peut être corrigée.
+Exemple : Facture Client-Exemple 2598 Exempleville.pdf.
+Le numéro de la facture suit toujours sa numérotation habituelle.
+Le même nom est proposé pour les téléchargements suivants.
+Les PDF déjà émis gardent leur contenu.
+En prix global, le montant HT apparaît à hauteur du dernier travail.
+
+ACCÈS À DISTANCE (NOUVEAU EN 1.4.0)
+Un proche peut vous aider en ouvrant votre Facto depuis son PC, sur vos
+propres factures. Rien n’est copié ailleurs et rien ne passe par Internet en
+clair : les deux PC doivent être reliés par le réseau privé Tailscale.
+Sur votre PC : cliquez sur « Accès à distance » en bas du menu, activez-le,
+puis « Afficher un code ». Donnez ce code à la personne qui vous aide.
+Le code sert une seule fois et expire après 10 minutes.
+Windows peut demander d’autoriser Facto dans le pare-feu : cliquez sur Autoriser.
+Un bandeau bleu indique quand quelqu’un est connecté.
+« Retirer l’accès » ou « Désactiver l’accès à distance » coupe la connexion.
+Sur le PC qui aide : double-cliquez sur Facto-admin.cmd, puis saisissez le nom
+Tailscale du PC principal et le code.

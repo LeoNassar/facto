@@ -1,0 +1,39 @@
+/* Accès à distance et mode admin */
+.remote-warning{display:flex;align-items:center;gap:14px;justify-content:space-between;margin:10px 0 14px;padding:11px 14px;border-radius:14px;background:#fff6e6;border:1px solid #f3d9a6;color:#7a5410;font-size:12.5px;line-height:1.45}
+.remote-warning[hidden]{display:none}
+.remote-warning .button{flex:none}
+
+.remote-banner{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:center;gap:14px;width:100%;margin:0;border:0;padding:8px 16px;background:#1268f3;color:#fff;font:600 12.5px/1.4 inherit;font-family:inherit;text-align:center;cursor:pointer}
+.remote-banner[hidden]{display:none}
+.remote-banner::before{content:"";width:8px;height:8px;border-radius:50%;background:#7dffb0;box-shadow:0 0 0 3px rgba(125,255,176,.25);flex:none}
+.remote-banner.admin{background:#19345d;cursor:default}
+.remote-banner.admin::before{background:#ffcf5c;box-shadow:0 0 0 3px rgba(255,207,92,.25)}
+.remote-banner .button{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}
+
+.remote-dialog{width:min(560px,calc(100vw - 32px))}
+.remote-dialog h3{font-size:14px;margin:22px 0 6px}
+.remote-intro,.remote-pairing p{color:var(--muted);font-size:13px;line-height:1.5}
+.remote-status{margin:14px 0 12px;padding:10px 12px;border-radius:12px;font-size:13px;background:var(--blue-soft)}
+.remote-status[data-state="on"]{background:#e7f8ee;color:#17603a}
+.remote-status[data-state="error"]{background:#fff1ec;color:#9a3412}
+.remote-pairing[hidden]{display:none}
+.remote-code{margin:10px 0;padding:14px;border-radius:14px;background:#19345d;color:#fff;font:700 24px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.12em;text-align:center}
+.remote-code[hidden]{display:none}
+.remote-devices{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.remote-devices li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.remote-devices li div{display:grid;gap:2px}
+.remote-devices li span{color:var(--muted);font-size:12px}
+.remote-devices .remote-empty{color:var(--muted);font-size:13px;justify-content:flex-start}
+.text-action.danger{color:#c2410c}
+
+/* Page de connexion du PC admin */
+.admin-connect{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:var(--bg)}
+.admin-card{width:min(460px,100%);padding:30px;border-radius:24px;background:var(--glass,#fff);border:1px solid var(--glass-border,#e5eaf2);box-shadow:var(--glass-shadow,none)}
+.admin-card h1{font-size:24px;margin:8px 0 6px}
+.admin-card p{color:var(--muted);font-size:13px;line-height:1.5}
+.admin-card form{display:grid;gap:14px;margin-top:18px}
+.admin-card label{display:grid;gap:6px;font-size:12.5px;font-weight:600}
+.admin-card input{font:inherit;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#fff}
+.admin-card .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.admin-message{padding:10px 12px;border-radius:12px;font-size:13px;background:#fff1ec;color:#9a3412}
+.admin-message[hidden],.admin-card [hidden]{display:none}
