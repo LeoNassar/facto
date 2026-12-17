@@ -58,7 +58,9 @@ class ProvisioningTests(unittest.TestCase):
         host.window=SimpleNamespace(create_file_dialog=lambda *args,**kwargs:[str(target)])
         application=self.root/'application';application.mkdir()
         (application/'company-preset.json').write_bytes(self.preset.read_bytes())
-        with patch('desktop.HOME',application),patch('desktop.RESOURCES',application):
+        # pywebview n'est pas une dépendance de test : on fournit juste la constante utilisée.
+        fake_webview=SimpleNamespace(FileDialog=SimpleNamespace(FOLDER='folder'))
+        with patch.dict('sys.modules',{'webview':fake_webview}),patch('desktop.HOME',application),patch('desktop.RESOURCES',application):
             host.choose_workspace()
         self.assertEqual(server.store.company()['name'],COMPANY['name'])
         self.assertEqual(profile.selected(),str(target.resolve()))

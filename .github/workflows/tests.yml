@@ -1,0 +1,30 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  unittest:
+    # Facto est une application Windows (scanner WIA, chemins, fenêtre de bureau) :
+    # les tests tournent donc sur Windows, comme chez les utilisateurs.
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Installer les dépendances
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Lancer les tests
+        run: python -m unittest discover -s tests -t . -v

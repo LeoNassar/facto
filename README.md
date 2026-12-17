@@ -10,7 +10,7 @@ Une application Windows simple, qui fonctionne entièrement sur votre PC : sans 
 ![Version](https://img.shields.io/badge/version-1.4.0-2563eb)
 ![Python](https://img.shields.io/badge/python-3.12-3776ab)
 ![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-0078d4)
-![Tests](https://img.shields.io/badge/tests-136%20OK-16a34a)
+[![Tests](https://github.com/LeoNassar/facto/actions/workflows/tests.yml/badge.svg)](https://github.com/LeoNassar/facto/actions/workflows/tests.yml)
 
 <img src="docs/images/editeur-facture.jpg" alt="Création d'une facture dans Facto, avec l'aperçu du PDF en direct" width="900">
 
@@ -86,6 +86,8 @@ facto/
 │   └── ui/             tests de l'interface (Playwright)
 ├── distribution/       compilation .exe, installeur et archive portable
 ├── docs/               guide détaillé et captures d'écran
+├── .github/workflows/  tests lancés automatiquement à chaque push
+├── CLAUDE.md           règles de travail pour les agents IA
 ├── LANCER.cmd          lanceur Windows
 └── requirements*.txt   dépendances Python
 ```
