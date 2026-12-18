@@ -36,6 +36,44 @@ Une application Windows simple, qui fonctionne entièrement sur votre PC : sans 
 
 ---
 
+## 💡 Pourquoi Facto existe
+
+Depuis des années, je gère l'administratif de la micro-entreprise de mon père, artisan électricien, plombier et chauffagiste, où je travaille aussi l'été sur les chantiers : factures, devis, mails, bons de commande signés, et des documents à garder en ordre en cas de contrôle fiscal.
+
+Quand j'ai quitté la maison, l'aide s'est faite à distance, par téléphone ou en prenant la main sur son PC. Nos emplois du temps collaient rarement : les documents s'accumulaient, et chaque séance de rattrapage me prenait un après-midi ou une soirée entière.
+
+Facto devait régler deux problèmes à la fois :
+
+- **pour mon père**, et ma mère qui l'aide parfois : un outil assez clair pour s'en sortir seul quand je ne suis pas disponible ;
+- **pour moi** : supprimer les manipulations répétitives qui rendaient chaque séance si longue.
+
+| Le problème de départ | Ce que Facto fait |
+|---|---|
+| Ce sont presque toujours les mêmes clients, mais il fallait recopier leurs coordonnées à chaque document. | On choisit le client dans une liste. Ses coordonnées sont reprises automatiquement. |
+| Les totaux et la TVA se calculaient à la main. | On remplit les lignes de travaux et leur prix. Facto calcule le HT, la TVA et le TTC. |
+| Les paiements étaient suivis dans un tableau Excel à part, peu lisible. | Chaque facture émise rejoint toute seule le suivi des paiements : client, montants, date d'émission, date de règlement. |
+| Prestataire pour une grande entreprise, il doit faire signer des bons de commande par le chef de chantier, puis les joindre aux factures pour la comptabilité. | Chaque facture garde la référence de son bon de commande et la date de réception du bon signé. Plus besoin de chercher quel bon va avec quelle facture. |
+| Pour chaque bon de commande de matériel, il fallait scanner, créer un dossier au bon numéro, puis y ranger le fichier. | Facto pilote le scanner branché au PC. On tape le numéro du bon, Facto crée le dossier et y range le PDF. |
+
+D'autres fonctions sont venues ensuite pour gagner encore du temps, comme l'explorateur intégré, qui affiche directement le contenu du dossier de travail.
+
+## 🤖 Comment je l'ai construit avec l'IA
+
+Je n'ai pas écrit Facto ligne par ligne : je l'ai développé avec des agents IA, besoin par besoin, en partant des situations réelles décrites ci-dessus.
+
+- **Codex (OpenAI)** pour la première version : factures et devis, suivi des paiements, liaison avec le scanner.
+- **Claude Code (Claude Opus 5.5)** pour la suite, quand je suis passé à un abonnement Claude : nouvelles fonctions, tests automatiques à chaque push et préparation du projet pour sa publication.
+
+Le fichier [`CLAUDE.md`](CLAUDE.md) donne aux agents les règles à ne jamais casser : un document émis est figé, la numérotation reste chronologique, les montants sont calculés en centimes entiers.
+
+### Des erreurs rattrapées en route
+
+- **Un test qui ne passait que sur le PC de développement.** À la mise en place de la CI, un test a échoué sur une machine neuve. Il dépendait de `pywebview`, installé sur le poste de développement mais absent des dépendances de test. Le test fournit désormais lui-même ce dont il a besoin, et la CI rejoue les 136 tests à chaque push.
+- **Un exécutable Windows qui embarquait un vieux module.** Une reconstruction dans un dossier de travail déjà utilisé avait gardé un module périmé. Depuis, chaque version est construite dans des dossiers neufs, et le contenu du binaire final est vérifié.
+- **Un scan interrompu ne doit rien perdre.** Si la numérisation est coupée en plein milieu, Facto ne doit ni publier deux fois le même PDF ni mélanger ses pages avec celles du document suivant. Ces cas sont couverts par des tests dans [`tests/test_scanning.py`](tests/test_scanning.py).
+
+---
+
 ## 🚀 Essayer Facto
 
 ### Option 1 : mode navigateur (le plus rapide)
